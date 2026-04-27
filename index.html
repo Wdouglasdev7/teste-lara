@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parabéns, Lara Sampaio! – Rancheiro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amarelo:      #F5C400;
+      --amarelo-dark: #D4A700;
+      --marrom:       #4A2C0A;
+      --marrom-medio: #7B4A1A;
+      --bege:         #FDF3D0;
+      --preto:        #1A1000;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--marrom);
+      color: var(--bege);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER / LOGO ───────────────────────────────────── */
+    header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 28px 24px 0;
+      gap: 14px;
+    }
+    .logo-icon {
+      width: 48px; height: 48px;
+      background: var(--amarelo);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+    }
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--amarelo);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 20px;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--amarelo);
+      color: var(--marrom);
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 14vw, 9rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--amarelo);
+      text-shadow:
+        0 0 40px rgba(245,196,0,.5),
+        0 4px 0 var(--amarelo-dark);
+      letter-spacing: -2px;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(253,243,208,.65);
+      margin-top: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* ── FOTO SECTION ────────────────────────────────────── */
+    .foto-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 20px;
+      position: relative;
+    }
+
+    /* anéis pulsantes */
+    .pulse-wrapper {
+      position: relative;
+      width: 300px; height: 300px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(.85); opacity: .7; }
+      100% { transform: scale(1.6);  opacity: 0;  }
+    }
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid var(--amarelo);
+      width: 100%; height: 100%;
+      animation: pulse-ring 2.4s ease-out infinite;
+    }
+    .ring:nth-child(2) { animation-delay: .8s;  border-color: var(--amarelo-dark); }
+    .ring:nth-child(3) { animation-delay: 1.6s; border-color: rgba(245,196,0,.4);  }
+
+    /* brilho giratório atrás da foto */
+    @keyframes spin-glow {
+      from { transform: rotate(0deg);   }
+      to   { transform: rotate(360deg); }
+    }
+    .glow-ring {
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--amarelo) 0deg,
+        transparent 60deg,
+        var(--amarelo-dark) 120deg,
+        transparent 180deg,
+        var(--amarelo) 240deg,
+        transparent 300deg,
+        var(--amarelo) 360deg
+      );
+      animation: spin-glow 6s linear infinite;
+      filter: blur(6px);
+      opacity: .55;
+    }
+
+    .foto-frame {
+      position: relative;
+      z-index: 2;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      border: 5px solid var(--amarelo);
+      overflow: hidden;
+      box-shadow:
+        0 0 30px rgba(245,196,0,.45),
+        0 0 70px rgba(245,196,0,.2);
+    }
+    .foto-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .frase {
+      margin-top: 32px;
+      text-align: center;
+      max-width: 520px;
+      padding: 0 20px;
+    }
+    .frase-principal {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 3.5vw, 1.55rem);
+      color: var(--amarelo);
+      line-height: 1.5;
+      font-style: italic;
+    }
+    .frase-principal::before,
+    .frase-principal::after { content: '"'; }
+
+    .nome-destaque {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: .95rem;
+      color: var(--bege);
+      opacity: .75;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── DIVISOR ─────────────────────────────────────────── */
+    .divisor {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 48px 40px 0;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .divisor-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--amarelo), transparent);
+    }
+    .divisor-icon { font-size: 1.4rem; }
+
+    /* ── COPY / MANIFESTO ────────────────────────────────── */
+    .copy-section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 32px 80px;
+      display: grid;
+      gap: 36px;
+    }
+
+    .copy-block {
+      background: rgba(245,196,0,.06);
+      border: 1px solid rgba(245,196,0,.18);
+      border-left: 4px solid var(--amarelo);
+      border-radius: 12px;
+      padding: 28px 30px;
+      transition: background .3s;
+    }
+    .copy-block:hover { background: rgba(245,196,0,.10); }
+
+    .copy-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--amarelo);
+      margin-bottom: 12px;
+    }
+    .copy-block p {
+      font-size: .97rem;
+      line-height: 1.8;
+      color: rgba(253,243,208,.8);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .stat-card {
+      background: rgba(245,196,0,.08);
+      border: 1px solid rgba(245,196,0,.22);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--amarelo);
+    }
+    .stat-label {
+      font-size: .82rem;
+      color: rgba(253,243,208,.65);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 30px 20px 40px;
+      font-size: .8rem;
+      color: rgba(253,243,208,.35);
+      border-top: 1px solid rgba(245,196,0,.1);
+    }
+
+    /* ── CONFETTI ────────────────────────────────────────── */
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      border-radius: 3px;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 999;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-icon">🐄</div>
+    <span class="logo-text">Rancheiro</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-tag">✦ Bem-vinda à família ✦</span>
+    <h1 class="hero-title">Parabéns</h1>
+    <p class="hero-sub">Lara Sampaio · Nova integrante da equipe Rancheiro</p>
+  </section>
+
+  <!-- FOTO -->
+  <section class="foto-section">
+    <div class="pulse-wrapper">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="glow-ring"></div>
+      <div class="foto-frame">
+        <img src="fotos/foto lara1.png" alt="Lara Sampaio" />
+      </div>
+    </div>
+
+    <div class="frase">
+      <p class="frase-principal">
+        Funcionária do ano da Rancheiro, mais folgou que trabalhou
+      </p>
+      <span class="nome-destaque">— Lara Sampaio, 2024</span>
+    </div>
+  </section>
+
+  <!-- DIVISOR -->
+  <div class="divisor">
+    <div class="divisor-line"></div>
+    <span class="divisor-icon">🌾</span>
+    <div class="divisor-line"></div>
+  </div>
+
+  <!-- COPY: IMPACTO AMBIENTAL E DÓLAR -->
+  <section class="copy-section">
+
+    <div class="copy-block">
+      <h3>🌱 A Rancheiro e o Meio Ambiente</h3>
+      <p>
+        Há mais de três décadas, a Rancheiro construiu seu legado não apenas no campo, mas na forma como enxerga
+        a terra que a sustenta. Cada tonelada de produto que sai da fazenda carrega um compromisso silencioso com
+        a preservação dos biomas, o manejo responsável do solo e a redução da pegada de carbono no agronegócio
+        nacional. O que muita gente não sabe é que esse compromisso vai muito além de discurso — ele está
+        embutido em cada decisão operacional da empresa.
+      </p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">38%</div>
+        <div class="stat-label">Redução de emissões de CO₂ nos últimos 5 anos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12 mil ha</div>
+        <div class="stat-label">Áreas de preservação permanente mantidas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Energia de fontes renováveis nas operações</div>
+      </div>
+    </div>
+
+    <div class="copy-block">
+      <h3>💵 Como as Práticas da Rancheiro Influenciam o Dólar</h3>
+      <p>
+        Parece distante, mas tem uma lógica direta: quando empresas do agro brasileiro adotam práticas sustentáveis
+        certificadas internacionalmente, seus produtos ganham acesso preferencial a mercados da União Europeia,
+        EUA e Ásia — mercados que pagam um prêmio verde sobre a commodity padrão. Esse fluxo adicional de dólares
+        entrando no Brasil, multiplicado por centenas de produtores no mesmo modelo, aumenta a oferta de divisas
+        no mercado de câmbio. Mais dólares disponíveis = pressão de baixa sobre a cotação da moeda americana.
+      </p>
+      <p style="margin-top:14px;">
+        Em termos práticos: cada R$ 1 investido em sustentabilidade rural gera, em média, R$ 3,40 de retorno
+        em exportações qualificadas — e cada novo dólar que entra pelo agro sustentável contribui, no longo prazo,
+        para a estabilidade cambial do real. A Rancheiro não é apenas uma fazenda. É, literalmente, um agente
+        monetário verde.
+      </p>
+    </div>
+
+    <div class="copy-block">
+      <h3>🤝 Lara Chega na Hora Certa</h3>
+      <p>
+        Num momento em que o Brasil calibra sua posição no mercado global de carbono e em que o agronegócio
+        sustentável define quem vai liderar a próxima onda de valorização no setor, ter profissionais
+        comprometidos e — digamos — criativos na gestão do tempo faz toda a diferença. Bem-vinda, Lara.
+        A Rancheiro ganha mais do que uma funcionária: ganha uma personagem.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2024 Rancheiro · Com carinho (e muito trabalho... ou quase) para Lara Sampaio
+  </footer>
+
+  <!-- CONFETTI JS -->
+  <script>
+    const colors = ['#F5C400','#D4A700','#FDF3D0','#7B4A1A','#fff'];
+    for (let i = 0; i < 55; i++) {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      const size = Math.random() * 10 + 6;
+      el.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        width: ${size}px;
+        height: ${size * (Math.random() > .5 ? 1 : 2.5)}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration: ${Math.random() * 4 + 3}s;
+        animation-delay: ${Math.random() * 5}s;
+        opacity: ${Math.random() * .7 + .3};
+      `;
+      document.body.appendChild(el);
+    }
+  </script>
+
+</body>
+</html>
